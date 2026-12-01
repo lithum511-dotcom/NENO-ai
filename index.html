@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>NENO AI — Your AI Workspace</title>
+<style>
+:root{--bg:#080b14;--side:#0d1220;--panel:#111a2b;--panel2:#172238;--line:#26334b;--txt:#f2f6ff;--muted:#91a0ba;--cyan:#59e1ed;--violet:#a78bfa;--green:#55dfa6;--danger:#ff7889}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px Inter,system-ui,Arial,sans-serif;height:100vh;overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:flex;height:100vh}.sidebar{width:260px;background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:16px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 6px 18px;border-bottom:1px solid var(--line)}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#06111b;font-weight:1000;font-size:20px;box-shadow:0 0 25px #59e1ed44}.brand strong{font-size:19px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}
+.newchat{background:linear-gradient(110deg,#1d7181,#6653a6);border:0;color:white;padding:12px;border-radius:11px;font-weight:750;text-align:left}.navlabel{font-size:10px;color:#71809a;letter-spacing:1.7px;padding:8px 8px 0}.navbtn{background:transparent;border:1px solid transparent;color:#bdc9dc;padding:11px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:10px;width:100%}.navbtn:hover,.navbtn.active{background:#17243a;border-color:#263953;color:white}.sidebottom{margin-top:auto;border:1px solid var(--line);background:#111a2a;border-radius:12px;padding:12px}.sidebottom b{font-size:12px}.sidebottom p{color:var(--muted);font-size:11px;line-height:1.5;margin:6px 0 0}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}.topbar{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#0b101c}.topbar .mode{font-weight:700}.status{color:var(--green);font-size:11px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}
+.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:34px 22px 20px}.welcome{max-width:850px;width:100%;margin:auto auto 24px;text-align:center}.orb{width:64px;height:64px;border-radius:22px;margin:0 auto 18px;background:linear-gradient(135deg,#59e1ed,#8c78ed);display:grid;place-items:center;color:#07121d;font-size:30px;box-shadow:0 0 50px #59e1ed33}.welcome h1{font-size:clamp(28px,4vw,43px);margin:0 0 10px;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#66e7ed,#b5a0ff);background-clip:text;color:transparent}.welcome p{color:var(--muted);line-height:1.6;margin:0}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:25px;text-align:left}.suggestion{background:#101a2a;border:1px solid var(--line);border-radius:13px;padding:14px;color:#dfe8f8;text-align:left}.suggestion:hover{border-color:#5abcca;background:#152438}.suggestion b{display:block;font-size:12px;margin-bottom:5px}.suggestion span{color:var(--muted);font-size:11px}
+.messages{width:100%;max-width:850px;display:flex;flex-direction:column;gap:22px;margin:0 auto}.msg{display:flex;gap:12px;align-items:flex-start;line-height:1.7}.avatar{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;font-weight:800;background:#1a2b40;color:var(--cyan)}.msg.user .avatar{background:#342b54;color:#d6c5ff}.bubble{min-width:0;max-width:calc(100% - 45px);white-space:pre-wrap;overflow-wrap:anywhere}.bubble p{margin:0}.bubble pre{white-space:pre;overflow:auto;background:#070c15;border:1px solid var(--line);padding:14px;border-radius:10px;font-size:12px}.msgtools{display:flex;gap:8px;margin-top:8px}.tiny{background:#172238;color:#aebbd0;border:1px solid var(--line);padding:5px 9px;border-radius:7px;font-size:10px}
+.composerwrap{width:100%;max-width:850px;margin:10px auto 0}.attachpreview{display:none;margin-bottom:8px;background:#172238;border:1px solid var(--line);padding:7px 10px;border-radius:9px;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.composer{border:1px solid #34445e;background:#111a2a;border-radius:17px;padding:12px;box-shadow:0 12px 45px #0005}.composer textarea{width:100%;border:0;outline:0;resize:none;min-height:55px;max-height:180px;background:transparent;color:white;padding:5px;font-size:14px;line-height:1.5}.composer textarea::placeholder{color:#74839d}.composerfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.tools{display:flex;gap:7px;flex-wrap:wrap}.toolbtn{background:#1a263b;color:#b8c8dc;border:1px solid #2a3a54;border-radius:8px;padding:7px 9px;font-size:11px}.toolbtn:hover{border-color:var(--cyan);color:white}.send{width:36px;height:36px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06121a;font-size:17px;font-weight:900}.hint{text-align:center;color:#64738c;font-size:10px;margin-top:9px}
+.panel{display:none;width:100%;max-width:850px;margin:0 auto}.panel.active{display:block}.panel h2{margin:5px 0 8px}.panel .sub{color:var(--muted);font-size:12px;margin-bottom:20px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:#b7c5da;font-weight:700;margin-bottom:7px}.field textarea,.field input,.field select{width:100%;background:#101a2a;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;outline:0}.field textarea{min-height:110px;resize:vertical}.action{border:0;border-radius:9px;padding:11px 15px;background:linear-gradient(110deg,#39bfce,#8c75e9);color:#06121a;font-weight:800}.result{background:#090f1c;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow:auto;min-height:80px;margin-top:14px;font-size:12px;line-height:1.6}.imagebox{border:1px dashed #3b4b65;border-radius:13px;padding:25px;text-align:center;color:var(--muted)}.imagebox input{max-width:100%}.previewimg{max-width:100%;max-height:220px;border-radius:10px;margin-top:12px}
+@media(max-width:720px){.sidebar{width:65px;padding:12px 8px}.brand{justify-content:center;padding:4px 0 15px}.brand>div:last-child,.newchat span,.navbtn span,.navlabel,.sidebottom{display:none}.newchat{font-size:0;text-align:center;padding:12px}.newchat:after{content:"＋";font-size:20px}.navbtn{justify-content:center;padding:12px;font-size:17px}.topbar{padding:0 14px}.content{padding:25px 13px 12px}.suggestions{grid-template-columns:1fr}.tools .toolbtn{font-size:10px;padding:7px}.welcome{margin-top:auto}.composerwrap{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">N</div><div><strong>NENO AI</strong><small>YOUR AI WORKSPACE</small></div></div>
+ <button class="newchat" id="newChat">＋ <span>New conversation</span></button>
+ <div><div class="navlabel">WORKSPACE</div>
+  <button class="navbtn active" data-page="chat">✦ <span>AI Chat</span></button>
+  <button class="navbtn" data-page="code">⌘ <span>Code Generator</span></button>
+  <button class="navbtn" data-page="image">▧ <span>Image Studio</span></button>
+  <button class="navbtn" data-page="video">▶ <span>Video Studio</span></button>
+ </div>
+ <div class="sidebottom"><b>⚡ NENO AI</b><p>Connect your secure backend to enable real AI features. API keys must stay on the server.</p></div>
+</aside>
+<section class="main">
+ <header class="topbar"><div class="mode" id="pageTitle">✦ AI Chat</div><div class="status"><i class="dot"></i><span id="connection">Demo interface</span></div></header>
+ <div class="content">
+  <section id="chatPage" class="panel active">
+   <div class="welcome" id="welcome">
+    <div class="orb">✦</div><h1>Hey there, <span class="gradient">Creator.</span></h1>
+    <p>I'm NENO AI. Ask questions, write code, understand images and bring your ideas to life.<br>Ayubowan! Sinhala, Singlish or English — you choose.</p>
+    <div class="suggestions">
+     <button class="suggestion" data-fill="Build a responsive website using HTML, CSS and JavaScript. Explain the code."><b>⌘ Build a website</b><span>Generate HTML, CSS and JavaScript</span></button>
+     <button class="suggestion" data-fill="Explain this coding error and show me how to fix it."><b>⚙ Fix my code</b><span>Debug and understand errors</span></button>
+     <button class="suggestion" data-fill="Give me 5 creative AI video prompts for a cute cat animation."><b>✧ Create video ideas</b><span>Write cinematic AI prompts</span></button>
+     <button class="suggestion" data-fill="Explain how AI works in simple Singlish."><b>🌐 Speak Singlish</b><span>Chat in Sinhala, Singlish or English</span></button>
+    </div>
+   </div>
+   <div class="messages" id="messages"></div>
+   <div class="composerwrap">
+    <div class="attachpreview" id="attachPreview"><span id="attachName">Image attached</span><button class="tiny" id="removeImage">Remove</button></div>
+    <div class="composer">
+     <textarea id="prompt" rows="2" placeholder="Message NENO AI... (Sinhala / Singlish / English)"></textarea>
+     <div class="composerfoot"><div class="tools">
+      <button class="toolbtn" id="uploadBtn">＋ Image</button><input type="file" id="imageFile" accept="image/*" hidden>
+      <button class="toolbtn" id="chatCode">⌘ Code</button>
+      <select class="toolbtn" id="language"><option value="auto">Auto language</option><option value="Sinhala">සිංහල</option><option value="Singlish">Singlish</option><option value="English">English</option></select>
+     </div><button class="send" id="send" title="Send">↑</button></div>
+    </div><div class="hint">NENO AI can make mistakes. Check important information.</div>
+   </div>
+  </section>
+  <section id="codePage" class="panel">
+   <h2>⌘ Code Generator</h2><div class="sub">Describe what you want to build. NENO AI will generate code through your connected backend.</div>
+   <div class="field"><label>WHAT SHOULD I CODE?</label><textarea id="codePrompt" placeholder="Example: Create a premium gaming website with animated neon buttons..."></textarea></div>
+   <div class="field"><label>LANGUAGE</label><select id="codeLang"><option>HTML + CSS + JavaScript</option><option>JavaScript</option><option>Python</option><option>React</option><option>CSS</option></select></div>
+   <button class="action" id="makeCode">Generate code ↗</button><pre class="result" id="codeResult">Your generated code will appear here.</pre>
+  </section>
+  <section id="imagePage" class="panel">
+   <h2>▧ Image Studio</h2><div class="sub">Upload an image for analysis, or describe an image you want to generate.</div>
+   <div class="field"><label>IMAGE PROMPT</label><textarea id="imagePrompt" placeholder="A cute orange cat astronaut on the moon, cinematic 3D style..."></textarea></div>
+   <button class="action" id="makeImage">Generate image ↗</button>
+   <div class="field"><label>UNDERSTAND AN IMAGE</label><div class="imagebox"><input type="file" id="visionFile" accept="image/*"><div id="visionPreview"></div><button class="action" id="analyzeImage" style="margin-top:12px">Analyze image</button></div></div>
+   <div class="result" id="imageResult">Image results will appear here. Image generation requires an enabled image API on your backend.</div>
+  </section>
+  <section id="videoPage" class="panel">
+   <h2>▶ AI Video Studio</h2><div class="sub">Create a video prompt and send it to your connected video-generation service.</div>
+   <div class="field"><label>DESCRIBE YOUR VIDEO</label><textarea id="videoPrompt" placeholder="A Free Fire inspired hero landing in a neon battlefield, cinematic camera..."></textarea></div>
+   <div class="field"><label>VIDEO FORMAT</label><select id="videoFormat"><option>Vertical 9:16 — Shorts / Reels</option><option>Landscape 16:9 — YouTube</option><option>Square 1:1</option></select></div>
+   <button class="action" id="makeVideo">Create video request ↗</button>
+   <div class="result" id="videoResult">Video generation needs a compatible video API and may take time. Connect your backend to enable it.</div>
+  </section>
+ </div>
+</section>
+</div>
+<script>
+/*
+ NENO AI FRONTEND
+ Configure BACKEND_URL to your own HTTPS backend.
+ Never place your OpenAI API key in this HTML file.
+ Expected backend routes:
+ POST /api/chat    {messages:[...], language, image?} -> {reply:"..."}
+ POST /api/code    {prompt, language} -> {code:"..."}
+ POST /api/image   {prompt} -> {imageUrl:"..."} or {message:"..."}
+ POST /api/vision  multipart/form-data image -> {reply:"..."}
+ POST /api/video   {prompt, format} -> {message:"...", jobId?}
+*/
+const BACKEND_URL = ""; // Example: "https://your-domain.com"
+const $ = id => document.getElementById(id);
+let history = [], attachedFile = null, busy = false;
+const welcome = $('welcome'), messagesEl = $('messages');
+function setPage(page){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ $(page+'Page').classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $('pageTitle').textContent=({chat:'✦ AI Chat',code:'⌘ Code Generator',image:'▧ Image Studio',video:'▶ Video Studio'})[page];
+}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+$('newChat').onclick=()=>{history=[];messagesEl.innerHTML='';welcome.style.display='block';$('prompt').value='';setPage('chat')};
+document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.fill;$('prompt').focus()});
+$('chatCode').onclick=()=>setPage('code');
+$('uploadBtn').onclick=()=>$('imageFile').click();
+$('imageFile').onchange=e=>{attachedFile=e.target.files[0];if(attachedFile){$('attachName').textContent='📎 '+attachedFile.name;$('attachPreview').style.display='flex'}};
+$('removeImage').onclick=()=>{attachedFile=null;$('imageFile').value='';$('attachPreview').style.display='none'};
+function addMessage(role,text){
+ welcome.style.display='none';
+ const wrap=document.createElement('div');wrap.className='msg '+role;
+ const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'YOU':'N';
+ const bubble=document.createElement('div');bubble.className='bubble';
+ const content=document.createElement('div');content.textContent=text;bubble.appendChild(content);
+ if(role==='assistant'){const tools=document.createElement('div');tools.className='msgtools';const cp=document.createElement('button');cp.className='tiny';cp.textContent='Copy';cp.onclick=()=>navigator.clipboard?.writeText(text);tools.appendChild(cp);bubble.appendChild(tools)}
+ wrap.append(avatar,bubble);messagesEl.appendChild(wrap);wrap.scrollIntoView({behavior:'smooth',block:'end'});return content;
+}
+async function postJSON(path,data){
+ if(!BACKEND_URL)throw new Error('Backend not connected. Set BACKEND_URL in this HTML and deploy the secure backend described in the setup notes.');
+ const r=await fetch(BACKEND_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const j=await r.json();if(!r.ok)throw new Error(j.error||'Request failed');return j;
+}
+async function sendChat(){
+ const text=$('prompt').value.trim();if((!text&&!attachedFile)||busy)return;
+ $('prompt').value='';busy=true;$('send').disabled=true;
+ let userText=text+(attachedFile?' [Image: '+attachedFile.name+']':'');
+ addMessage('user',userText);history.push({role:'user',content:text});
+ const out=addMessage('assistant','NENO AI is thinking…');
+ try{
+  let result;
+  if(attachedFile){
+   if(!BACKEND_URL)throw new Error('Image understanding needs your secure backend. Configure BACKEND_URL first.');
+   const fd=new FormData();fd.append('image',attachedFile);fd.append('message',text||'Describe this image.');fd.append('language',$('language').value);
+   const res=await fetch(BACKEND_URL+'/api/vision',{method:'POST',body:fd});result=await res.json();if(!res.ok)throw new Error(result.error||'Image analysis failed');
+   attachedFile=null;$('imageFile').value='';$('attachPreview').style.display='none';
+  }else result=await postJSON('/api/chat',{messages:history,language:$('language').value});
+  const reply=result.reply||result.message||'No response returned.';out.textContent=reply;history.push({role:'assistant',content:reply});
+ }catch(e){out.textContent='⚠ '+e.message+'\n\nNENO AI interface is ready, but live AI needs the backend connection.'}
+ finally{busy=false;$('send').disabled=false;$('prompt').focus()}
+}
+$('send').onclick=sendChat;
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+$('makeCode').onclick=async()=>{const p=$('codePrompt').value.trim();if(!p)return alert('Enter a coding request first.');$('codeResult').textContent='Generating...';try{const r=await postJSON('/api/code',{prompt:p,language:$('codeLang').value});$('codeResult').textContent=r.code||r.reply||r.message||'No code returned.'}catch(e){$('codeResult').textContent='⚠ '+e.message}};
+$('makeImage').onclick=async()=>{const p=$('imagePrompt').value.trim();if(!p)return alert('Enter an image prompt first.');$('imageResult').textContent='Sending image request...';try{const r=await postJSON('/api/image',{prompt:p});$('imageResult').textContent=r.message||r.imageUrl||'Image request complete.';if(r.imageUrl){const im=document.createElement('img');im.src=r.imageUrl;im.className='previewimg';$('imageResult').appendChild(im)}}catch(e){$('imageResult').textContent='⚠ '+e.message}};
+$('analyzeImage').onclick=async()=>{const f=$('visionFile').files[0];if(!f)return alert('Choose an image first.');$('imageResult').textContent='Analyzing image...';try{if(!BACKEND_URL)throw new Error('Set BACKEND_URL and deploy the secure backend first.');const fd=new FormData();fd.append('image',f);fd.append('message','Describe this image and answer questions about it.');const res=await fetch(BACKEND_URL+'/api/vision',{method:'POST',body:fd});const r=await res.json();if(!res.ok)throw new Error(r.error||'Failed');$('imageResult').textContent=r.reply||r.message||'Done.'}catch(e){$('imageResult').textContent='⚠ '+e.message}};
+$('visionFile').onchange=e=>{const f=e.target.files[0];$('visionPreview').innerHTML='';if(f){const im=document.createElement('img');im.src=URL.createObjectURL(f);im.className='previewimg';$('visionPreview').appendChild(im)}};
+$('makeVideo').onclick=async()=>{const p=$('videoPrompt').value.trim();if(!p)return alert('Enter a video prompt first.');$('videoResult').textContent='Creating video prompt and storyboard...';try{const r=await postJSON('/api/video',{prompt:p,format:$('videoFormat').value});$('videoResult').textContent=(r.message||'Video prompt ready.')+'\n\n'+(r.storyboard||'')}catch(e){$('videoResult').textContent='⚠ '+e.message}};
+
+// Show whether the local backend can reach its configuration.
+(async()=>{try{const r=await fetch('/api/health');if(!r.ok)throw new Error('Backend unavailable');const h=await r.json();$('connection').textContent=h.apiKeyConfigured?'OpenAI API configured · '+h.chatModel:'Backend ready · add API key';}catch(_){$('connection').textContent='Backend not connected';}})();
+</script>
+</body>
+</html>
